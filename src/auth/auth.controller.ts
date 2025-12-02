@@ -1,10 +1,20 @@
-import { BadRequestException, Body, Controller, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, HttpStatus, Post, Res, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto, RegisterDto } from './dto';
+import { Tokens } from './interfaces';
+import express from 'express';
+import { ConfigService } from '@nestjs/config';
+
+const REFRESH_TOKEN = 'refreshtoken'
+
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(
+    private readonly authService: AuthService,
+    private readonly configService:ConfigService
+
+  ) { }
 
   @Post('register')
   async register(@Body() dto: RegisterDto) {
@@ -14,11 +24,29 @@ export class AuthController {
     }
   }
   @Post('login')
-  async login(@Body() dto: LoginDto) {
+  async login(@Body() dto: LoginDto, @Res() res: express.Response) {
     const tokens = await this.authService.login(dto);
     if (!tokens) {
       throw new BadRequestException("Не вдалось увійти з вказаними даними")
     }
+    this.setRefreshTokentoCookies(tokens, res)
+    //return { accessToken: tokens.accessToken }
+    return tokens;
+  }
+
+
+  private setRefreshTokentoCookies(tokens: Tokens, res: express.Response) {
+    if (!tokens) {
+      throw new UnauthorizedException();
+    }
+    res.cookie(REFRESH_TOKEN, tokens.refreshToken.token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      expires: new Date(tokens.refreshToken.exp),
+      secure: this.configService.get('NODE_ENV', 'development') === 'production',
+      path: '/',
+    });
+    res.status(HttpStatus.CREATED).json({ tokens});
   }
 
 }

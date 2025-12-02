@@ -1,4 +1,4 @@
-import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@prisma/prisma.service';
 import { LoginDto, RegisterDto } from './dto';
 import { UserService } from '@user/user.service';
@@ -19,9 +19,16 @@ export class AuthService {
 
 	) { }
 	async register(dto: RegisterDto) {
+		const user = await this.userService.findOne(dto.email).catch((err) => {
+			this.logger.error(err);
+			return null;
+		});
+		if (user) {
+			throw new ConflictException('Користувач з даним email вже зареєстрований')
+		}
 		return this.userService.save(dto).catch(err => {
 			this.logger.error(err);
-			return null
+			return null;
 		})
 	}
 	async login(dto: LoginDto): Promise<Tokens> {
@@ -33,7 +40,7 @@ export class AuthService {
 		if (!user || !compareSync(dto.password, user.password)) {
 			throw new UnauthorizedException('Не вірний логін чи пароль');
 		}
-		const accessToken = this.jwtService.sign({
+		const accessToken = 'Bearer ' + this.jwtService.sign({
 			id: user.id,
 			email: user.email,
 			roles: user.roles
@@ -65,6 +72,8 @@ export class AuthService {
 			},
 		});
 	}
+
+	
 }
 
 
