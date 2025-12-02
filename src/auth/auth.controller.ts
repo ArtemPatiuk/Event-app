@@ -1,12 +1,15 @@
-import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Res, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpStatus, Post, Res, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto, RegisterDto } from './dto';
-import { Tokens } from './interfaces';
+import * as interfaces from './interfaces';
 import express from 'express';
 import { ConfigService } from '@nestjs/config';
 import { Cookie } from '@common/decorators/cookies-decorators';
-import { Public } from '@common/decorators';
+import { CurrentUser, Public, Roles } from '@common/decorators';
 import { UserResponse } from '@user/response';
+import { RolesGuard } from './guards/roles.guard';
+import { Role } from '@prisma/client';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 const REFRESH_TOKEN = 'refreshtoken'
 
@@ -62,7 +65,7 @@ export class AuthController {
   }
 
 
-  private setRefreshTokentoCookies(tokens: Tokens, res: express.Response) {
+  private setRefreshTokentoCookies(tokens: interfaces.Tokens, res: express.Response) {
     if (!tokens) {
       throw new UnauthorizedException();
     }
@@ -75,5 +78,4 @@ export class AuthController {
     });
     res.status(HttpStatus.CREATED).json({ accessToken: tokens.accessToken });
   }
-
 }

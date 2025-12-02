@@ -1,9 +1,12 @@
-import { Body, ClassSerializerInterceptor, Controller, Delete, Get, NotFoundException, Param, ParseUUIDPipe, Post, UseInterceptors } from '@nestjs/common';
+import { Body, ClassSerializerInterceptor, Controller, Delete, Get, NotFoundException, Param, ParseUUIDPipe, Post, UseGuards, UseInterceptors } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserResponse } from './response';
 import { CreateUserDto } from './dto';
-import { CurrentUser } from '@common/decorators';
+import { CurrentUser, Roles } from '@common/decorators';
 import * as interfaces from '@auth/interfaces';
+import { JwtAuthGuard } from '@auth/guards/jwt-auth.guard';
+import { RolesGuard } from '@auth/guards/roles.guard';
+import { Role } from '@prisma/client';
 
 @Controller('user')
 export class UserController {
@@ -15,6 +18,13 @@ export class UserController {
     const user = await this.userService.save(dto);
 
     return new UserResponse(user);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  @Get('admin')
+  me(@CurrentUser() user: interfaces.JwtPayload) {
+    return user;
   }
 
 
@@ -32,7 +42,11 @@ export class UserController {
 
   @Delete(':id')
   async deleteUser(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: interfaces.JwtPayload) {
-    return this.userService.delete(id,user)
+    return this.userService.delete(id, user)
   }
 
+
+
 }
+
+

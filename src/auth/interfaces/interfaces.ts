@@ -1,4 +1,4 @@
-import { Token } from '@prisma/client';
+import { Role, Token } from '@prisma/client';
 
 export interface Tokens {
 	accessToken: string;
@@ -8,5 +8,5 @@ export interface Tokens {
 export interface JwtPayload {
 	id: string,
 	email: string,
-	roles: string[]
+	roles: Role[]
 }
