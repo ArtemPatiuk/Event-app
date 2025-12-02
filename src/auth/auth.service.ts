@@ -5,7 +5,7 @@ import { UserService } from '@user/user.service';
 import { Tokens } from './interfaces';
 import { compareSync } from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
-import { Token } from '@prisma/client';
+import { Token, User } from '@prisma/client';
 import { v4 } from 'uuid';
 import { add } from 'date-fns';
 
@@ -18,6 +18,18 @@ export class AuthService {
 		private readonly jwtService: JwtService
 
 	) { }
+
+
+	async refreshTokens(refreshToken: string): Promise<Tokens> {
+		const token = await this.prismaService.token.delete({ where: { token: refreshToken } });
+		if (!token || new Date(token.exp) < new Date()) {
+			throw new UnauthorizedException();
+		}
+		const user = await this.userService.findOne(token.userId);
+		if (!user) throw new UnauthorizedException('Не вірний логін чи пароль');
+		return this.generatedTokens(user);
+	}
+
 	async register(dto: RegisterDto) {
 		const user = await this.userService.findOne(dto.email).catch((err) => {
 			this.logger.error(err);
@@ -40,16 +52,18 @@ export class AuthService {
 		if (!user || !compareSync(dto.password, user.password)) {
 			throw new UnauthorizedException('Не вірний логін чи пароль');
 		}
-		const accessToken = 'Bearer ' + this.jwtService.sign({
+		return this.generatedTokens(user)
+
+	}
+
+	private async generatedTokens(user: User): Promise<Tokens> {
+		const accessToken = `Bearer ` + this.jwtService.sign({
 			id: user.id,
 			email: user.email,
 			roles: user.roles
 		})
-
-		const refreshToken = await this.getRefreshToken(user.id)
-
-		return { accessToken, refreshToken }
-
+		const refreshToken = await this.getRefreshToken(user.id);
+		return { accessToken, refreshToken };
 	}
 
 	private async getRefreshToken(userId: string): Promise<Token> {
@@ -73,7 +87,7 @@ export class AuthService {
 		});
 	}
 
-	
+
 }
 
 
