@@ -5,10 +5,11 @@ import { Tokens } from './interfaces';
 import express from 'express';
 import { ConfigService } from '@nestjs/config';
 import { Cookie } from '@common/decorators/cookies-decorators';
+import { Public } from '@common/decorators';
 
 const REFRESH_TOKEN = 'refreshtoken'
 
-
+@Public()
 @Controller('auth')
 export class AuthController {
   constructor(
