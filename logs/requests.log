@@ -73,3 +73,4 @@
 [2025-12-02T15:22:19.243Z] GET /event?date=2025-01-01&limit=20 STATUS: 200 TIME: 4ms BODY: undefined
 [2025-12-02T15:34:54.849Z] PATCH /event/7aafb89c-4640-4442-bc43-06a868c55b2c STATUS: 200 TIME: 18ms BODY: {"title":"Прогулянка з собакою","description":"Локація: Ліс"}
 [2025-12-02T15:39:08.201Z] PATCH /event/4d0698bb-a897-4186-a96b-2700dac6a66c STATUS: 200 TIME: 19ms BODY: {"title":"Випити кави","date":"2025-02-01"}
+[2025-12-02T16:26:21.977Z] DELETE /event/09d6cba8-3ad9-4131-b941-9b98e68a22e1 STATUS: 200 TIME: 30ms BODY: undefined

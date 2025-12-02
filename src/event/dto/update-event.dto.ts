@@ -2,17 +2,17 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsISO8601, IsOptional, IsString } from 'class-validator';
 
 export class UpdateEventDto {
-	@ApiProperty({ example: 'День народження', description: 'Назва події' })
+	@ApiPropertyOptional({ example: 'День народження', description: 'Назва події' })
 	@IsOptional()
 	@IsString()
 	title?: string;
 
-	@ApiProperty({ example: 'Святкування з друзями', description: 'Опис події' })
+	@ApiPropertyOptional({ example: 'Святкування з друзями', description: 'Опис події' })
 	@IsOptional()
 	@IsString()
 	description?: string;
 
-	@ApiProperty({ example: '2025-12-10', description: 'Дата події у форматі ISO' })
+	@ApiPropertyOptional({ example: '2025-12-10', description: 'Дата події у форматі ISO' })
 	@IsOptional()
 	@IsISO8601()
 	date?: string;
