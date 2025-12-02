@@ -10,9 +10,13 @@ import { UserResponse } from '@user/response';
 import { RolesGuard } from './guards/roles.guard';
 import { Role } from '@prisma/client';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 const REFRESH_TOKEN = 'refreshtoken'
 
+
+@ApiBearerAuth()
+@ApiTags('auth')
 @Public()
 @Controller('auth')
 export class AuthController {
@@ -22,6 +26,9 @@ export class AuthController {
 
   ) { }
 
+  @ApiOperation({ summary: 'Реєстрація нового користувача в системі' })
+  @ApiResponse({ status: 201, description: 'Успішне створення облікового запису.' })
+  @ApiResponse({ status: 400, description: 'Не вдалось зареєструвати користувача.' })
   @Post('register')
   async register(@Body() dto: RegisterDto) {
     const user = await this.authService.register(dto)
@@ -30,6 +37,10 @@ export class AuthController {
     }
     return new UserResponse(user);
   }
+
+  @ApiOperation({ summary: 'Авторизація користувача в системі' })
+  @ApiResponse({ status: 201, description: 'Успішна авторизація.' })
+  @ApiResponse({ status: 400, description: 'Не вдалось увійти з вказаними даними.' })
   @Post('login')
   async login(@Body() dto: LoginDto, @Res() res: express.Response) {
     const tokens = await this.authService.login(dto);
@@ -41,6 +52,8 @@ export class AuthController {
     return tokens;
   }
 
+  @ApiOperation({ summary: 'Видалення refresh токену з cookie' })
+  @ApiResponse({ status: 200, description: 'Токен успішно видалено.' })
   @Get('logout')
   async logout(@Cookie(REFRESH_TOKEN) refreshToken: string, @Res() res: express.Response) {
     if (!refreshToken) {
@@ -52,6 +65,9 @@ export class AuthController {
     res.send(HttpStatus.OK);
   }
 
+  @ApiOperation({ summary: 'Отримання refresh токену з cookie' })
+  @ApiResponse({ status: 200, description: 'Токен успішно отримано.' })
+  @ApiResponse({ status: 401, description: 'Не авторизований.' })
   @Get('refresh-token')
   async refreshTokens(@Cookie(REFRESH_TOKEN) refreshToken: string, @Res() res: express.Response) {
     if (!refreshToken) {
