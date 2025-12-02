@@ -3,14 +3,18 @@ import { PrismaService } from '@prisma/prisma.service';
 import { CreateEventDto, FilterEventsDto, UpdateEventDto } from './dto';
 import { JwtPayload } from '@auth/interfaces';
 import { Role } from '@prisma/client';
+import { EventGateway } from './event.gateway';
 
 @Injectable()
 export class EventService {
-	constructor(private readonly prismaService: PrismaService) { }
+	constructor(
+		private readonly prismaService: PrismaService,
+		private readonly eventGateway: EventGateway,
+	) { }
 
 	async create(dto: CreateEventDto, user: JwtPayload) {
 		const date = new Date(dto.date);
-		return this.prismaService.event.create({
+		const newEvent = await this.prismaService.event.create({
 			data: {
 				title: dto.title,
 				description: dto.description,
@@ -19,6 +23,10 @@ export class EventService {
 				ownerId: user.id,
 			},
 		});
+		this.eventGateway.broadcastNewEvent(newEvent);
+
+		return newEvent
+
 	}
 
 	async findOneEvent(id: string, user: JwtPayload) {
