@@ -1,0 +1,75 @@
+[2025-12-02T10:08:29.305Z] POST /user/ STATUS: 201 TIME: 184ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T10:14:10.944Z] GET /user/mardukg@gmail.com STATUS: 200 TIME: 17ms BODY: undefined
+[2025-12-02T10:14:17.289Z] GET /user/mardukg1@gmail.com STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T11:07:22.050Z] POST /auth/register STATUS: 201 TIME: 141ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:07:53.418Z] POST /auth/login STATUS: 201 TIME: 256ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T11:07:59.642Z] POST /auth/login STATUS: 201 TIME: 265ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:11:22.075Z] POST /auth/login STATUS: 201 TIME: 362ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:11:57.353Z] POST /auth/login STATUS: 201 TIME: 177ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:12:40.898Z] POST /auth/login STATUS: 201 TIME: 194ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:23:29.491Z] POST /auth/login STATUS: 201 TIME: 302ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:25:26.447Z] POST /auth/login STATUS: 201 TIME: 169ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T11:25:50.704Z] POST /auth/login STATUS: 201 TIME: 157ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:13:57.199Z] GET /auth/refresh-token STATUS: 201 TIME: 61ms BODY: undefined
+[2025-12-02T12:15:17.221Z] POST /auth/login STATUS: 201 TIME: 118ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:15:22.416Z] GET /auth/refresh-token STATUS: 201 TIME: 63ms BODY: undefined
+[2025-12-02T12:38:03.182Z] POST /auth/login STATUS: 201 TIME: 172ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:39:55.808Z] GET /user/mardukg1@gmail.com STATUS: 200 TIME: 2ms BODY: undefined
+[2025-12-02T12:55:22.712Z] POST /auth/login STATUS: 201 TIME: 141ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:55:42.622Z] GET /user/mardukg2@gmail.com STATUS: 200 TIME: 6ms BODY: undefined
+[2025-12-02T12:55:55.193Z] DELETE /user/30f5129d-78cd-4408-9333-55537aa72c24 STATUS: 200 TIME: 8ms BODY: undefined
+[2025-12-02T12:56:32.255Z] POST /auth/register STATUS: 201 TIME: 119ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:56:37.726Z] POST /auth/login STATUS: 201 TIME: 122ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T12:56:55.450Z] GET /user/mardukg@gmail.com STATUS: 200 TIME: 8ms BODY: undefined
+[2025-12-02T12:58:42.582Z] POST /auth/login STATUS: 201 TIME: 247ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T13:03:15.468Z] GET /user/mardukg2@gmail.com STATUS: 200 TIME: 11ms BODY: undefined
+[2025-12-02T13:03:32.952Z] POST /auth/login STATUS: 201 TIME: 198ms BODY: {"email":"mardukg@gmail.com","password":"password"}
+[2025-12-02T13:03:47.927Z] DELETE /user/d5738ee6-0db2-4160-9b73-c245a5b092f5 STATUS: 200 TIME: 10ms BODY: undefined
+[2025-12-02T13:33:59.287Z] POST /auth/login STATUS: 201 TIME: 254ms BODY: {"email":"mardukg@gmail.com","password":"password"}
+[2025-12-02T13:34:15.575Z] GET /user/mardukg@gmail.com STATUS: 200 TIME: 7ms BODY: undefined
+[2025-12-02T13:38:41.834Z] POST /auth/login STATUS: 201 TIME: 165ms BODY: {"email":"mardukg@gmail.com","password":"password"}
+[2025-12-02T13:39:01.616Z] GET /user/mardukg@gmail.com STATUS: 200 TIME: 12ms BODY: undefined
+[2025-12-02T13:39:06.353Z] GET /user/mardukg1@gmail.com STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T13:39:14.754Z] GET /user/mardukg@gmail.com STATUS: 200 TIME: 9ms BODY: undefined
+[2025-12-02T13:39:23.195Z] DELETE /user/420f08ba-bd45-4766-be64-a644a7b8a23c STATUS: 200 TIME: 10ms BODY: undefined
+[2025-12-02T13:45:21.407Z] GET /auth/admin STATUS: 200 TIME: 6ms BODY: undefined
+[2025-12-02T13:46:11.432Z] GET /auth/admin STATUS: 200 TIME: 6ms BODY: undefined
+[2025-12-02T13:53:20.891Z] GET /user/admin STATUS: 200 TIME: 3ms BODY: undefined
+[2025-12-02T13:54:38.137Z] POST /auth/register STATUS: 201 TIME: 142ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T13:54:47.285Z] POST /auth/login STATUS: 201 TIME: 164ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T13:59:56.766Z] POST /auth/login STATUS: 201 TIME: 119ms BODY: {"email":"mardukg@gmail.com","password":"password"}
+[2025-12-02T14:00:07.881Z] GET /user/admin STATUS: 200 TIME: 1ms BODY: undefined
+[2025-12-02T14:00:25.132Z] GET /user/admin STATUS: 200 TIME: 19ms BODY: undefined
+[2025-12-02T14:33:21.148Z] POST /auth/login STATUS: 201 TIME: 290ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T14:35:06.464Z] POST /event STATUS: 201 TIME: 19ms BODY: {"title":"Вечірка","description":"За містом","date":"2025-01-01","isPublic":true}
+[2025-12-02T14:35:22.483Z] POST /event STATUS: 201 TIME: 10ms BODY: {"title":"Вечірка","description":"За містом","date":"2025-01-01","isPublic":true}
+[2025-12-02T14:35:23.617Z] POST /event STATUS: 201 TIME: 14ms BODY: {"title":"Вечірка","description":"За містом","date":"2025-01-01","isPublic":true}
+[2025-12-02T14:35:35.710Z] POST /event STATUS: 201 TIME: 9ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01","isPublic":false}
+[2025-12-02T14:37:06.955Z] GET /event/8501edbd-aa64-4e74-9f4b-9b4b079f66c8 STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T14:44:18.492Z] GET /event STATUS: 200 TIME: 62ms BODY: undefined
+[2025-12-02T14:53:06.748Z] POST /auth/login STATUS: 201 TIME: 207ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T14:55:11.650Z] POST /event STATUS: 201 TIME: 22ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:11:52.738Z] POST /auth/login STATUS: 201 TIME: 270ms BODY: {"email":"mardukg1@gmail.com","password":"password"}
+[2025-12-02T15:12:09.057Z] GET /event/8501edbd-aa64-4e74-9f4b-9b4b079f66c8 STATUS: 200 TIME: 14ms BODY: undefined
+[2025-12-02T15:13:05.371Z] GET /event STATUS: 200 TIME: 27ms BODY: undefined
+[2025-12-02T15:13:34.275Z] POST /auth/register STATUS: 201 TIME: 157ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T15:13:42.611Z] POST /event STATUS: 201 TIME: 12ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:13:44.314Z] POST /event STATUS: 201 TIME: 6ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:13:45.982Z] POST /event STATUS: 201 TIME: 11ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:14:18.348Z] POST /auth/login STATUS: 201 TIME: 113ms BODY: {"email":"mardukg2@gmail.com","password":"password"}
+[2025-12-02T15:14:31.429Z] POST /event STATUS: 201 TIME: 4ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:14:32.707Z] POST /event STATUS: 201 TIME: 4ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:14:33.907Z] POST /event STATUS: 201 TIME: 4ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:14:42.357Z] POST /event STATUS: 201 TIME: 6ms BODY: {"title":"Вечірка","description":"В місті","date":"2025-01-01"}
+[2025-12-02T15:15:57.115Z] GET /event STATUS: 200 TIME: 3ms BODY: undefined
+[2025-12-02T15:16:47.976Z] POST /auth/login STATUS: 201 TIME: 201ms BODY: {"email":"mardukg@gmail.com","password":"password"}
+[2025-12-02T15:17:03.371Z] GET /event STATUS: 200 TIME: 10ms BODY: undefined
+[2025-12-02T15:18:59.052Z] GET /event?date=2025-01-01 STATUS: 200 TIME: 12ms BODY: undefined
+[2025-12-02T15:19:31.539Z] GET /event?date=2025-01-01&isPublic=true STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T15:19:48.509Z] GET /event?date=2025-01-01&isPublic=true&page=2 STATUS: 200 TIME: 2ms BODY: undefined
+[2025-12-02T15:19:59.717Z] GET /event?date=2025-01-01&isPublic=true&limit=20 STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T15:20:12.026Z] GET /event?date=2025-01-01&limit=20 STATUS: 200 TIME: 6ms BODY: undefined
+[2025-12-02T15:22:07.459Z] GET /event?date=2025-01-01&limit=2&page=2 STATUS: 200 TIME: 6ms BODY: undefined
+[2025-12-02T15:22:19.243Z] GET /event?date=2025-01-01&limit=20 STATUS: 200 TIME: 4ms BODY: undefined
+[2025-12-02T15:34:54.849Z] PATCH /event/7aafb89c-4640-4442-bc43-06a868c55b2c STATUS: 200 TIME: 18ms BODY: {"title":"Прогулянка з собакою","description":"Локація: Ліс"}
+[2025-12-02T15:39:08.201Z] PATCH /event/4d0698bb-a897-4186-a96b-2700dac6a66c STATUS: 200 TIME: 19ms BODY: {"title":"Випити кави","date":"2025-02-01"}
