@@ -6,6 +6,7 @@ import express from 'express';
 import { ConfigService } from '@nestjs/config';
 import { Cookie } from '@common/decorators/cookies-decorators';
 import { Public } from '@common/decorators';
+import { UserResponse } from '@user/response';
 
 const REFRESH_TOKEN = 'refreshtoken'
 
@@ -24,6 +25,7 @@ export class AuthController {
     if (!user) {
       throw new BadRequestException("Не вдалось створити користувача")
     }
+    return new UserResponse(user);
   }
   @Post('login')
   async login(@Body() dto: LoginDto, @Res() res: express.Response) {
@@ -36,11 +38,22 @@ export class AuthController {
     return tokens;
   }
 
+  @Get('logout')
+  async logout(@Cookie(REFRESH_TOKEN) refreshToken: string, @Res() res: express.Response) {
+    if (!refreshToken) {
+      res.send(HttpStatus.OK);
+      return;
+    }
+    await this.authService.deleteRefreshToken(refreshToken);
+    res.cookie(REFRESH_TOKEN, '', { httpOnly: true, secure: true, expires: new Date() });
+    res.send(HttpStatus.OK);
+  }
+
   @Get('refresh-token')
   async refreshTokens(@Cookie(REFRESH_TOKEN) refreshToken: string, @Res() res: express.Response) {
     if (!refreshToken) {
       throw new UnauthorizedException("Не авторизований");
-    } 
+    }
     const tokens = await this.authService.refreshTokens(refreshToken);
     if (!tokens) {
       throw new UnauthorizedException();

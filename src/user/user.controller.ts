@@ -1,20 +1,26 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, ClassSerializerInterceptor, Controller, Delete, Get, NotFoundException, Param, ParseUUIDPipe, Post, UseInterceptors } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserResponse } from './response';
+import { CreateUserDto } from './dto';
+import { CurrentUser } from '@common/decorators';
+import * as interfaces from '@auth/interfaces';
 
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) { }
 
+  @UseInterceptors(ClassSerializerInterceptor)
   @Post()
-  async createUser(@Body() dto) {
+  async createUser(@Body() dto: CreateUserDto): Promise<UserResponse> {
     const user = await this.userService.save(dto);
 
     return new UserResponse(user);
   }
 
+
+  @UseInterceptors(ClassSerializerInterceptor)
   @Get(":idOrEmail")
-  async findOneUser(@Param('idOrEmail') idOrEmail: string) {
+  async findOneUser(@Param('idOrEmail') idOrEmail: string): Promise<UserResponse> {
     const user = await this.userService.findOne(idOrEmail);
 
     if (!user) {
@@ -25,8 +31,8 @@ export class UserController {
   }
 
   @Delete(':id')
-  async deleteUser(@Param('id', ParseUUIDPipe) id: string) {
-    return this.userService.delete(id)
+  async deleteUser(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: interfaces.JwtPayload) {
+    return this.userService.delete(id,user)
   }
 
 }

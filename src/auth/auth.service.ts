@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { ClassSerializerInterceptor, ConflictException, Injectable, Logger, UnauthorizedException, UseInterceptors } from '@nestjs/common';
 import { PrismaService } from '@prisma/prisma.service';
 import { LoginDto, RegisterDto } from './dto';
 import { UserService } from '@user/user.service';
@@ -30,6 +30,7 @@ export class AuthService {
 		return this.generatedTokens(user);
 	}
 
+	@UseInterceptors(ClassSerializerInterceptor)
 	async register(dto: RegisterDto) {
 		const user = await this.userService.findOne(dto.email).catch((err) => {
 			this.logger.error(err);
@@ -85,6 +86,10 @@ export class AuthService {
 				userId,
 			},
 		});
+	}
+
+	deleteRefreshToken(token: string) {
+		return this.prismaService.token.delete({ where: { token } })
 	}
 
 
