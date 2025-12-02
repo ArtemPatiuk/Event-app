@@ -20,7 +20,7 @@ export class UserController {
     return new UserResponse(user);
   }
 
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
   @Get('admin')
   me(@CurrentUser() user: interfaces.JwtPayload) {
